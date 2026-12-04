@@ -24,8 +24,9 @@ export const config = {
     // - /api/auth (NextAuth routes)
     // - /api/drive (public API with API key auth)
     // - /api/revalidate (cross-app cache invalidation, uses REVALIDATE_SECRET)
+    // - /api/v1 (external API, each route checks the x-api-key header with withApiKey)
     // - /_next (Next.js internals)
     // - /favicon.ico, /robots.txt, etc.
-    "/((?!api/auth|api/drive|api/revalidate|_next|favicon.ico|robots.txt).*)",
+    "/((?!api/auth|api/drive|api/revalidate|api/v1|_next|favicon.ico|robots.txt).*)",
   ],
 };
