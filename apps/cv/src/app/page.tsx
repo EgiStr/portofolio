@@ -9,14 +9,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const cv = await getPrimaryCv();
   if (!cv) return {};
   const h = cv.content.header;
-  const summarySection = cv.content.sections.find(
-    (s) => s.id === "summary" || s.type === "paragraph",
-  );
-  const summary =
-    summarySection?.text ?? summarySection?.items?.map((i) => i.text).join(" ");
   return {
     title: { absolute: `${h.name} | ${h.headline ?? "CV"}` },
-    description: summary?.slice(0, 160),
+    // Not the summary: employer names in the CV body stay out of search snippets.
+    description: `CV of ${h.name}, ${h.headline ?? "AI Engineer"}. Read it online or download the PDF.`,
   };
 }
 
