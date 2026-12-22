@@ -11,6 +11,9 @@ import {
   Folder,
 } from "lucide-react";
 
+// Projects with a demo video in public/videos/<slug>.mp4 (poster: <slug>.jpg)
+const DEMO_VIDEOS = new Set(["oputmaze"]);
+
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
@@ -186,7 +189,19 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <article>
             {/* Project Image */}
             <div className="aspect-video bg-secondary/50 rounded-xl overflow-hidden mb-8 relative">
-              {project.imageUrl ? (
+              {DEMO_VIDEOS.has(project.slug) ? (
+                <video
+                  src={`/videos/${project.slug}.mp4`}
+                  poster={`/videos/${project.slug}.jpg`}
+                  className="w-full h-full"
+                  aria-label={`${project.title} demo video`}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  controls
+                />
+              ) : project.imageUrl ? (
                 <Image
                   src={project.imageUrl}
                   alt={project.title}
@@ -205,7 +220,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                   </div>
                 </div>
               )}
-              {project.featured && (
+              {project.featured && !DEMO_VIDEOS.has(project.slug) && (
                 <span className="absolute top-4 right-4 px-3 py-1 bg-primary text-primary-foreground text-sm font-medium rounded-full">
                   Featured
                 </span>
